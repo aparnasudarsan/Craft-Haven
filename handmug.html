@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hand-painted Mug - Handmade Crafts</title>
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;600&display=swap" rel="stylesheet">
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+  <style>
+    /* Reset */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Quicksand', sans-serif;
+      background-color: #fffaf5;
+      color: #333;
+      line-height: 1.6;
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem 2rem;
+      background-color: #5a8f7b;
+    }
+
+    .logo {
+      font-size: 1.8rem;
+      font-weight: bold;
+      color: white;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 1.5rem;
+    }
+
+    nav ul li a {
+      text-decoration: none;
+      color: white;
+      font-weight: 600;
+      transition: color 0.3s ease;
+    }
+
+    nav ul li a:hover {
+      color: #ffe0d9;
+    }
+
+    .cart-link {
+      color: white;
+      font-size: 1.2rem;
+      transition: color 0.3s ease;
+    }
+
+    .cart-link:hover {
+      color: #ffe0d9;
+    }
+
+    .banner {
+      background-size: cover;
+      background-position: center;
+      height: 600px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      color: white;
+    }
+
+    .banner-text {
+      background: rgba(0, 0, 0, 0.45);
+      padding: 20px 30px;
+      border-radius: 10px;
+    }
+
+    .banner-text h1 {
+      font-size: 3rem;
+      margin-bottom: 0.5rem;
+      color: #ffe0d9;
+    }
+
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 2rem;
+    }
+
+    h2 {
+      text-align: center;
+      color: #e2725b;
+      margin-bottom: 1.5rem;
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+      align-items: center;
+      margin-top: 1rem;
+    }
+
+    .about-text p {
+      margin-bottom: 1rem;
+      font-size: 1rem;
+    }
+
+    .about-img img {
+      width: 100%;
+      border-radius: 10px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+      transition: transform 0.3s ease;
+    }
+
+    .about-img img:hover {
+      transform: scale(1.05);
+    }
+
+    .craft-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+      justify-content: center;
+      margin-top: 1rem;
+    }
+
+    .craft-card {
+      background: white;
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.12);
+      width: 280px;
+      text-align: center;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .craft-card img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+    }
+
+    .craft-card h3 {
+      padding: 1rem;
+      background-color: #fbe9e7;
+      color: #333;
+    }
+
+    .craft-card p {
+      padding: 0 1rem 1rem;
+      font-size: 0.95rem;
+      color: #555;
+    }
+
+    .craft-card button {
+      margin-bottom: 1rem;
+      background: #e2725b;
+      border: none;
+      color: #fff;
+      padding: 0.5rem 1rem;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: bold;
+      transition: background 0.2s;
+    }
+
+    .craft-card button:hover {
+      background: #b85a46;
+    }
+
+    .craft-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.18);
+    }
+
+    .back-btn {
+      text-align: center;
+      margin: 2rem 0;
+    }
+
+    .back-btn button {
+      background: #5a8f7b;
+      color: white;
+      border: none;
+      padding: 0.7rem 1.5rem;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background 0.3s;
+      font-size: 1rem;
+    }
+
+    .back-btn button:hover {
+      background: #417261;
+    }
+
+    footer {
+      background-color: #2c2c2c;
+      color: #fff;
+      padding: 30px 20px 10px;
+    }
+
+    .footer-content {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      max-width: 1100px;
+      margin: 0 auto;
+      gap: 20px;
+    }
+
+    .footer-left,
+    .footer-right {
+      flex: 1 1 300px;
+    }
+
+    .footer-left h3,
+    .footer-right h4 {
+      color: #ffe0d9;
+      margin-bottom: 10px;
+    }
+
+    .footer-left p {
+      font-size: 14px;
+      line-height: 1.6;
+    }
+
+    .social-icons a {
+      color: #fff;
+      font-size: 18px;
+      margin-right: 10px;
+      text-decoration: none;
+      transition: color 0.3s ease;
+    }
+
+    .social-icons a:hover {
+      color: #ffe0d9;
+    }
+
+    .footer-bottom {
+      text-align: center;
+      border-top: 1px solid rgba(255, 255, 255, 0.2);
+      padding-top: 10px;
+      margin-top: 15px;
+      font-size: 13px;
+      opacity: 0.8;
+    }
+
+    @media(max-width: 900px) {
+      .about-grid {
+        grid-template-columns: 1fr;
+        text-align: center;
+      }
+
+      .about-img img {
+        margin: 0 auto;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <!-- Header -->
+  <header>
+    <div class="logo">Craft Haven</div>
+    <nav>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li>
+          <a href="cart.html" class="cart-link">
+            <i class="fas fa-shopping-cart"></i>
+          </a>
+        </li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- Banner -->
+  <section class="banner"
+    style="background-image: url('https://res.cloudinary.com/hz3gmuqw6/image/upload/c_fill,f_auto,q_60,w_750/v1/classpop/658ea66b02c7a');">
+    <div class="banner-text">
+      <h1>Hand-painted Mug</h1>
+      <p>Every sip becomes art</p>
+    </div>
+  </section>
+
+  <!-- About Mug -->
+  <section class="container">
+    <h2>About Hand-painted Mugs</h2>
+    <div class="about-grid">
+      <div class="about-text">
+        <p>Hand-painted mugs are a perfect blend of functionality and artistry. Each mug is individually crafted and decorated by skilled artisans, making every piece unique. These mugs are not just for drinking but also for expressing creativity and cultural heritage.</p>
+        <p>Whether you enjoy coffee, tea, or hot chocolate, a hand-painted mug adds warmth and charm to your daily routine.</p>
+      </div>
+      <div class="about-img">
+        <img src="https://images.pexels.com/photos/18868635/pexels-photo-18868635/free-photo-of-hand-painted-cup.jpeg?auto=compress&cs=tinysrgb&dpr=1&w=500"
+          alt="Mug Painting">
+      </div>
+    </div>
+  </section>
+
+  <!-- Types of Mugs -->
+  <section class="container">
+    <h2>Types of Hand-painted Mugs</h2>
+    <div class="craft-grid">
+      <!-- Each mug card now has data attributes for cart -->
+      <div class="craft-card">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTnPb48mOaMsGGOSkIxwTsF9Eg4VosqH23A9A&s" alt="Floral Mug">
+        <h3>Floral Mug</h3>
+        <p>Delicately painted with vibrant flowers.</p>
+        <p class="price">$15</p>
+        <button class="buy-btn" data-name="Floral Mug" data-price="15">Buy Now</button>
+      </div>
+
+      <div class="craft-card">
+        <img src="https://thumbs.dreamstime.com/b/enamel-mug-colorful-abstract-hand-painted-pattern-rustic-wood-featuring-vibrant-389288242.jpg" alt="Abstract Mug">
+        <h3>Abstract Mug</h3>
+        <p>Modern designs with bold patterns and colors.</p>
+        <p class="price">$18</p>
+        <button class="buy-btn" data-name="Abstract Mug" data-price="18">Buy Now</button>
+      </div>
+
+      <div class="craft-card">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR8e10kww4ZVn7-ytIeoRUgj8u2jU8PBd-ryA&s" alt="Minimalist Mug">
+        <h3>Minimalist Mug</h3>
+        <p>Simple, clean lines with subtle brushwork.</p>
+        <p class="price">$12</p>
+        <button class="buy-btn" data-name="Minimalist Mug" data-price="12">Buy Now</button>
+      </div>
+
+      <div class="craft-card">
+        <img src="https://www.zwende.com/cdn/shop/products/PDP-3_67566c46-1a3a-43b1-bd40-6e599dca9b78.jpg?v=1656058891&width=1080" alt="Cultural Mug">
+        <h3>Cultural Mug</h3>
+        <p>Inspired by folk art and traditional motifs.</p>
+        <p class="price">$20</p>
+        <button class="buy-btn" data-name="Cultural Mug" data-price="20">Buy Now</button>
+      </div>
+
+      <div class="craft-card">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS9qcpHQxo-e8RkHcHbUCPQM2oev_7Ivzc-AQ&s" alt="Animal Mug">
+        <h3>Animal Mug</h3>
+        <p>Hand-painted with cute animal illustrations.</p>
+        <p class="price">$16</p>
+        <button class="buy-btn" data-name="Animal Mug" data-price="16">Buy Now</button>
+      </div>
+
+      <div class="craft-card">
+        <img src="https://i.etsystatic.com/13970879/r/il/cc2d16/5147953874/il_fullxfull.5147953874_gmmd.jpg" alt="Galaxy Mug">
+        <h3>Galaxy Mug</h3>
+        <p>Cosmic swirls of stars and galaxies.</p>
+        <p class="price">$22</p>
+        <button class="buy-btn" data-name="Galaxy Mug" data-price="22">Buy Now</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Back Button -->
+  <div class="back-btn">
+    <button onclick="window.location.href='index.html'">⬅ Back to Home</button>
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-content">
+      <div class="footer-left">
+        <h3>Craft Haven</h3>
+        <p>Handmade treasures, crafted with love and care. Bringing unique designs to your home since 2025.</p>
+      </div>
+      <div class="footer-right">
+        <h4>Follow Us</h4>
+        <div class="social-icons">
+          <a href="#"><i class="fab fa-facebook-f"></i></a>
+          <a href="#"><i class="fab fa-instagram"></i></a>
+          <a href="#"><i class="fab fa-pinterest-p"></i></a>
+          <a href="#"><i class="fab fa-twitter"></i></a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2025 Craft Haven | Designed with ❤️ by Craft Haven Team</p>
+    </div>
+  </footer>
+
+  <!-- JavaScript for Add to Cart -->
+  <script>
+    const buttons = document.querySelectorAll('.buy-btn');
+
+    buttons.forEach(button => {
+      button.addEventListener('click', () => {
+        const name = button.dataset.name;
+        const price = parseFloat(button.dataset.price);
+
+        // Retrieve existing cart or initialize
+        let cart = JSON.parse(localStorage.getItem('cart')) || [];
+
+        // Check if item exists
+        const existing = cart.find(item => item.name === name);
+        if (existing) {
+          existing.quantity += 1;
+        } else {
+          cart.push({ name, price, quantity: 1 });
+        }
+
+        // Save to localStorage
+        localStorage.setItem('cart', JSON.stringify(cart));
+
+        alert(`${name} has been added to your cart!`);
+      });
+    });
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,153 @@
+/* General Reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Quicksand', sans-serif;
+    background-color: #faf6f1;
+    color: #333;
+}
+
+/* Header */
+header {
+    background-color: #8b5e3c;
+    color: white;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 30px;
+}
+
+.logo {
+    font-size: 1.5em;
+    font-weight: bold;
+}
+
+nav ul {
+    list-style: none;
+    display: flex;
+    gap: 20px;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    font-weight: 600;
+    transition: color 0.3s ease;
+}
+
+nav a:hover,
+nav a.active {
+    color: #ffda9e;
+}
+
+/* About Section */
+.about-section {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 30px;
+    padding: 50px;
+    justify-content: center;
+    align-items: flex-start;
+}
+
+.about-text {
+    flex: 1 1 400px;
+}
+
+.about-text h1 {
+    font-size: 2.5em;
+    margin-bottom: 20px;
+    color: #8b5e3c;
+}
+
+.about-text p {
+    margin-bottom: 15px;
+    line-height: 1.6;
+}
+
+.about-video {
+    flex: 1 1 400px;
+    text-align: center;
+}
+
+.about-video video {
+    width: 100%;
+    max-width: 500px;
+    border-radius: 10px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    transition: transform 0.3s ease;
+}
+
+.about-video video:hover {
+    transform: scale(1.03);
+}
+
+.video-caption {
+    font-size: 0.9em;
+    color: #666;
+    margin-top: 10px;
+}
+
+footer {
+    background-color: #2c2c2c;
+    color: #fff;
+    padding: 30px 20px 10px;
+    font-family: 'Quicksand', sans-serif;
+}
+
+.footer-content {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    max-width: 1100px;
+    margin: 0 auto;
+    gap: 20px;
+}
+
+.footer-left {
+    flex: 1 1 300px;
+}
+
+.footer-left h3 {
+    color: #ffcc70;
+    margin-bottom: 10px;
+}
+
+.footer-left p {
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.footer-right {
+    flex: 1 1 200px;
+}
+
+.footer-right h4 {
+    margin-bottom: 10px;
+    color: #ffcc70;
+}
+
+.social-icons a {
+    color: #fff;
+    font-size: 18px;
+    margin-right: 10px;
+    transition: color 0.3s ease;
+}
+
+.social-icons a:hover {
+    color: #ffcc70;
+}
+
+.footer-bottom {
+    text-align: center;
+    border-top: 1px solid rgba(255,255,255,0.2);
+    padding-top: 10px;
+    margin-top: 15px;
+    font-size: 13px;
+    opacity: 0.8;
+}
+

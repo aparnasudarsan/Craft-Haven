@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Woven Baskets - Craft Haven</title>
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;600&display=swap" rel="stylesheet">
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <style>
+    /* Reset */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Quicksand', sans-serif;
+      background: #fafafa;
+      color: #333;
+      line-height: 1.6;
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem 2rem;
+      background-color: #4CAF50;
+      color: white;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    header .logo {
+      font-size: 1.8rem;
+      font-weight: bold;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 1.5rem;
+      align-items: center;
+    }
+
+    nav ul li a {
+      color: white;
+      text-decoration: none;
+      font-weight: 600;
+      transition: color 0.3s ease;
+    }
+
+    nav ul li a:hover {
+      color: #C8E6C9;
+    }
+
+    nav ul li a.cart-link {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .banner {
+      background-image: url('https://images.pexels.com/photos/33647830/pexels-photo-33647830.jpeg');
+      background-size: cover;
+      background-position: center;
+      height: 900px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      color: white;
+    }
+
+    .banner-text {
+      background: rgba(0, 0, 0, 0.4);
+      padding: 20px 30px;
+      border-radius: 10px;
+    }
+
+    .banner-text h1 {
+      font-size: 2.5rem;
+    }
+
+    .banner-text p {
+      font-size: 1.2rem;
+    }
+
+    .about-section {
+      padding: 2rem;
+      text-align: center;
+    }
+
+    .about-section img {
+      max-width: 450px;
+      border-radius: 12px;
+      margin-bottom: 20px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+      transition: transform 0.3s ease;
+    }
+
+    .about-section img:hover {
+      transform: scale(1.05);
+    }
+
+    .about-section p {
+      max-width: 800px;
+      margin: 0 auto 20px;
+      font-size: 1.1rem;
+    }
+
+    .types-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2rem;
+      justify-content: center;
+      padding: 2rem;
+    }
+
+    .type-card {
+      background: white;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+      width: 260px;
+      overflow: hidden;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .type-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+    }
+
+    .type-card img {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+    }
+
+    .type-card-content {
+      padding: 1rem;
+      text-align: center;
+    }
+
+    .type-card h3 {
+      margin: 0.5rem 0;
+      color: #388E3C;
+    }
+
+    .type-card p {
+      font-size: 0.95rem;
+      margin-bottom: 0.8rem;
+    }
+
+    .type-card .price {
+      font-weight: bold;
+      font-size: 1.1rem;
+      color: #2E7D32;
+      margin-bottom: 0.8rem;
+    }
+
+    .type-card button {
+      background: #4CAF50;
+      color: white;
+      border: none;
+      padding: 0.6rem 1rem;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: bold;
+      transition: background 0.3s ease;
+    }
+
+    .type-card button:hover {
+      background: #388E3C;
+    }
+
+    .back-btn {
+      display: block;
+      text-align: center;
+      margin: 30px auto;
+      padding: 12px 20px;
+      background: #4CAF50;
+      color: white;
+      border-radius: 8px;
+      width: 180px;
+      text-decoration: none;
+      font-weight: bold;
+      transition: background 0.3s ease, transform 0.2s ease;
+    }
+
+    .back-btn:hover {
+      background: #388E3C;
+      transform: scale(1.05);
+    }
+
+    footer {
+      background-color: #2E7D32;
+      color: white;
+      padding: 2rem 1rem;
+      margin-top: 2rem;
+      text-align: center;
+    }
+
+    .footer-content {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 2rem;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .footer-left,
+    .footer-right {
+      flex: 1;
+      min-width: 250px;
+    }
+
+    .footer-left h3,
+    .footer-right h4 {
+      color: #C8E6C9;
+    }
+
+    .social-icons a {
+      margin: 0 8px;
+      color: white;
+      font-size: 1.2rem;
+      transition: color 0.3s ease;
+    }
+
+    .social-icons a:hover {
+      color: #81C784;
+    }
+
+    .footer-bottom {
+      margin-top: 1rem;
+      font-size: 0.9rem;
+      color: #ddd;
+    }
+
+    @media (max-width: 768px) {
+      .types-grid {
+        flex-direction: column;
+        align-items: center;
+      }
+
+      .about-section img {
+        max-width: 90%;
+      }
+
+      .footer-content {
+        flex-direction: column;
+        text-align: center;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <!-- Header -->
+  <header>
+    <div class="logo">Craft Haven</div>
+    <nav>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li>
+          <a href="cart.html" class="cart-link" aria-label="View Cart">
+            <i class="fas fa-shopping-cart"></i>
+          </a>
+        </li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- Banner -->
+  <section class="banner">
+    <div class="banner-text">
+      <h1>Woven Baskets</h1>
+      <p>Handmade beauty for your home</p>
+    </div>
+  </section>
+
+  <!-- About Section -->
+  <section class="about-section">
+    <img src="https://images.pexels.com/photos/9540187/pexels-photo-9540187.jpeg" alt="Woven Basket">
+    <p>
+      Woven baskets are timeless crafts made by interlacing natural fibers such as reeds, grasses, bamboo, or rattan.
+      They serve functional and decorative purposes and reflect the artistry and traditions of many cultures around the world.
+    </p>
+  </section>
+
+  <!-- Types of Baskets -->
+  <section>
+    <h2 style="text-align:center; margin-bottom:1rem; color:#2E7D32;">Types of Woven Baskets</h2>
+    <div class="types-grid">
+
+      <div class="type-card">
+        <img src="https://images.pexels.com/photos/10557900/pexels-photo-10557900.jpeg" alt="Storage Basket">
+        <div class="type-card-content">
+          <h3>Storage Basket</h3>
+          <p>Perfect for organizing clothes, toys, or household items.</p>
+          <p class="price">$25</p>
+          <button class="buy-btn" data-name="Storage Basket" data-price="25">Buy Now</button>
+        </div>
+      </div>
+
+      <div class="type-card">
+        <img src="https://images.pexels.com/photos/7341751/pexels-photo-7341751.jpeg" alt="Market Basket">
+        <div class="type-card-content">
+          <h3>Market Basket</h3>
+          <p>Traditionally used for carrying groceries and goods.</p>
+          <p class="price">$30</p>
+          <button class="buy-btn" data-name="Market Basket" data-price="30">Buy Now</button>
+        </div>
+      </div>
+
+      <div class="type-card">
+        <img src="https://images.pexels.com/photos/27500670/pexels-photo-27500670.jpeg" alt="Decorative Basket">
+        <div class="type-card-content">
+          <h3>Decorative Basket</h3>
+          <p>Adds rustic charm and beauty to your interiors.</p>
+          <p class="price">$35</p>
+          <button class="buy-btn" data-name="Decorative Basket" data-price="35">Buy Now</button>
+        </div>
+      </div>
+
+      <div class="type-card">
+        <img src="https://images.pexels.com/photos/7299660/pexels-photo-7299660.jpeg" alt="Fruit Basket">
+        <div class="type-card-content">
+          <h3>Fruit Basket</h3>
+          <p>Ideal for serving or displaying fresh fruits.</p>
+          <p class="price">$20</p>
+          <button class="buy-btn" data-name="Fruit Basket" data-price="20">Buy Now</button>
+        </div>
+      </div>
+
+      <div class="type-card">
+        <img src="https://images.pexels.com/photos/4503500/pexels-photo-4503500.jpeg" alt="Picnic Basket">
+        <div class="type-card-content">
+          <h3>Picnic Basket</h3>
+          <p>Classic style for outdoor meals and picnics.</p>
+          <p class="price">$45</p>
+          <button class="buy-btn" data-name="Picnic Basket" data-price="45">Buy Now</button>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Back to Home -->
+  <a href="index.html" class="back-btn">⬅ Back to Home</a>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-content">
+      <div class="footer-left">
+        <h3>Craft Haven</h3>
+        <p>Handmade treasures, crafted with love and care. Bringing unique designs to your home since 2025.</p>
+      </div>
+      <div class="footer-right">
+        <h4>Follow Us</h4>
+        <div class="social-icons">
+          <a href="#"><i class="fab fa-facebook-f"></i></a>
+          <a href="#"><i class="fab fa-instagram"></i></a>
+          <a href="#"><i class="fab fa-pinterest-p"></i></a>
+          <a href="#"><i class="fab fa-twitter"></i></a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2025 Craft Haven | Designed with ❤️ by Craft Haven Team</p>
+    </div>
+  </footer>
+
+  <!-- JavaScript for Add to Cart -->
+  <script>
+    const buttons = document.querySelectorAll('.buy-btn');
+
+    buttons.forEach(button => {
+      button.addEventListener('click', () => {
+        const name = button.dataset.name;
+        const price = parseFloat(button.dataset.price);
+
+        // Retrieve cart from localStorage or initialize
+        let cart = JSON.parse(localStorage.getItem('cart')) || [];
+
+        // Check if item already exists
+        const existing = cart.find(item => item.name === name);
+        if (existing) {
+          existing.quantity += 1;
+        } else {
+          cart.push({ name, price, quantity: 1 });
+        }
+
+        // Save updated cart
+        localStorage.setItem('cart', JSON.stringify(cart));
+
+        alert(`${name} has been added to your cart!`);
+      });
+    });
+  </script>
+
+</body>
+
+</html>

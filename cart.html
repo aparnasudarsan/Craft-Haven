@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shopping Cart - Craft Haven</title>
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;600&display=swap" rel="stylesheet">
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+  <style>
+    /* Reset */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Quicksand', sans-serif;
+      background-color: #fffaf5;
+      color: #333;
+      line-height: 1.6;
+    }
+
+    /* Header */
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem 2rem;
+      background-color: #5a8f7b;
+    }
+
+    .logo {
+      font-size: 1.8rem;
+      font-weight: bold;
+      color: white;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 1.5rem;
+    }
+
+    nav ul li a {
+      text-decoration: none;
+      color: white;
+      font-weight: 600;
+      transition: color 0.3s ease;
+    }
+
+    nav ul li a.active,
+    nav ul li a:hover {
+      color: #ffe0d9;
+    }
+
+    /* Cart */
+    .cart-link {
+      color: white;
+      font-size: 1.2rem;
+      transition: color 0.3s ease;
+    }
+
+    .cart-link:hover {
+      color: #ffe0d9;
+    }
+
+    /* Page Title */
+    .page-title {
+      text-align: center;
+      padding: 2rem 0;
+      color: #5a8f7b;
+      font-size: 2.2rem;
+    }
+
+    /* Container */
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 2rem 2rem;
+    }
+
+    /* Cart Layout */
+    .cart-layout {
+      display: grid;
+      grid-template-columns: 1fr 350px;
+      gap: 2rem;
+      margin-bottom: 3rem;
+    }
+
+    /* Cart Items */
+    .cart-items {
+      background: white;
+      border-radius: 10px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+      padding: 1.5rem;
+    }
+
+    .cart-item {
+      display: grid;
+      grid-template-columns: 100px 1fr auto auto;
+      gap: 1rem;
+      padding: 1rem 0;
+      border-bottom: 1px solid #eee;
+      align-items: center;
+    }
+
+    .cart-item:last-child {
+      border-bottom: none;
+    }
+
+    .cart-item-img {
+      width: 100px;
+      height: 100px;
+      object-fit: cover;
+      border-radius: 8px;
+    }
+
+    .cart-item-details h3 {
+      margin-bottom: 0.5rem;
+      color: #5a8f7b;
+    }
+
+    .cart-item-details p {
+      color: #666;
+      font-size: 0.9rem;
+    }
+
+    .quantity-controls {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .quantity-btn {
+      background: #f0f0f0;
+      border: none;
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.2s;
+    }
+
+    .quantity-btn:hover {
+      background: #e0e0e0;
+    }
+
+    .quantity {
+      font-weight: bold;
+      min-width: 30px;
+      text-align: center;
+    }
+
+    .item-price {
+      font-weight: bold;
+      color: #e2725b;
+    }
+
+    .remove-btn {
+      background: none;
+      border: none;
+      color: #999;
+      cursor: pointer;
+      font-size: 1.2rem;
+      transition: color 0.2s;
+    }
+
+    .remove-btn:hover {
+      color: #e2725b;
+    }
+
+    /* Cart Summary */
+    .cart-summary {
+      background: white;
+      border-radius: 10px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+      padding: 1.5rem;
+      height: fit-content;
+    }
+
+    .cart-summary h2 {
+      text-align: left;
+      color: #5a8f7b;
+      margin-bottom: 1.5rem;
+      padding-bottom: 0.5rem;
+      border-bottom: 1px solid #eee;
+    }
+
+    .summary-item {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 1rem;
+    }
+
+    .summary-total {
+      display: flex;
+      justify-content: space-between;
+      font-weight: bold;
+      font-size: 1.2rem;
+      margin: 1.5rem 0;
+      padding-top: 1rem;
+      border-top: 1px solid #eee;
+      color: #5a8f7b;
+    }
+
+    .checkout-btn {
+      width: 100%;
+      padding: 1rem;
+      background: #e2725b;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      font-size: 1.1rem;
+      font-weight: bold;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+
+    .checkout-btn:hover {
+      background: #b85a46;
+    }
+
+    .continue-shopping {
+      display: block;
+      text-align: center;
+      margin-top: 1rem;
+      color: #5a8f7b;
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .continue-shopping:hover {
+      text-decoration: underline;
+    }
+
+    /* Empty Cart */
+    .empty-cart {
+      text-align: center;
+      padding: 3rem;
+      background: white;
+      border-radius: 10px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    }
+
+    .empty-cart i {
+      font-size: 4rem;
+      color: #ddd;
+      margin-bottom: 1rem;
+    }
+
+    .empty-cart h2 {
+      color: #5a8f7b;
+      margin-bottom: 1rem;
+    }
+
+    .empty-cart p {
+      color: #666;
+      margin-bottom: 2rem;
+    }
+
+    .shop-now-btn {
+      display: inline-block;
+      padding: 0.8rem 1.5rem;
+      background: #5a8f7b;
+      color: white;
+      text-decoration: none;
+      border-radius: 8px;
+      font-weight: bold;
+      transition: background 0.3s;
+    }
+
+    .shop-now-btn:hover {
+      background: #417261;
+    }
+
+    /* Footer */
+    footer {
+      background-color: #2c2c2c;
+      color: #fff;
+      padding: 30px 20px 10px;
+    }
+
+    .footer-content {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      max-width: 1100px;
+      margin: 0 auto;
+      gap: 20px;
+    }
+
+    .footer-left,
+    .footer-right {
+      flex: 1 1 300px;
+    }
+
+    .footer-left h3,
+    .footer-right h4 {
+      color: #ffe0d9;
+      margin-bottom: 10px;
+    }
+
+    .footer-left p {
+      font-size: 14px;
+      line-height: 1.6;
+    }
+
+    .social-icons a {
+      color: #fff;
+      font-size: 18px;
+      margin-right: 10px;
+      text-decoration: none;
+      transition: color 0.3s ease;
+    }
+
+    .social-icons a:hover {
+      color: #ffe0d9;
+    }
+
+    .footer-bottom {
+      text-align: center;
+      border-top: 1px solid rgba(255, 255, 255, 0.2);
+      padding-top: 10px;
+      margin-top: 15px;
+      font-size: 13px;
+      opacity: 0.8;
+    }
+
+    /* Responsive */
+    @media (max-width: 900px) {
+      .cart-layout {
+        grid-template-columns: 1fr;
+      }
+      
+      .cart-item {
+        grid-template-columns: 80px 1fr;
+        grid-template-rows: auto auto;
+        gap: 0.5rem;
+      }
+      
+      .quantity-controls, .item-price, .remove-btn {
+        grid-column: 2;
+        justify-self: start;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <!-- Header -->
+  <header>
+    <div class="logo">Craft Haven</div>
+    <nav>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+       
+        <li><a href="about.html">About</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li>
+          <a href="cart.html" class="cart-link active">
+            <i class="fas fa-shopping-cart"></i>
+          </a>
+        </li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- Page Title -->
+  <h1 class="page-title">Your Shopping Cart</h1>
+
+  <div class="container">
+    <!-- Cart with items (initially hidden) -->
+    <div id="cart-with-items">
+      <div class="cart-layout">
+        <!-- Cart Items -->
+        <div class="cart-items">
+          <div class="cart-item">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTnPb48mOaMsGGOSkIxwTsF9Eg4VosqH23A9A&s" 
+                 alt="Floral Mug" class="cart-item-img">
+            <div class="cart-item-details">
+              <h3>Floral Mug</h3>
+              <p>Delicately painted with vibrant flowers</p>
+            </div>
+            <div class="quantity-controls">
+              <button class="quantity-btn" onclick="updateQuantity(this, -1)">-</button>
+              <span class="quantity">1</span>
+              <button class="quantity-btn" onclick="updateQuantity(this, 1)">+</button>
+            </div>
+            <div class="item-price">$15.00</div>
+            <button class="remove-btn" onclick="removeItem(this)">
+              <i class="fas fa-times"></i>
+            </button>
+          </div>
+
+          <div class="cart-item">
+            <img src="https://images.pexels.com/photos/33703945/pexels-photo-33703945.jpeg" 
+                 alt="Earthenware" class="cart-item-img">
+            <div class="cart-item-details">
+              <h3>Earthenware Pot</h3>
+              <p>Porous pottery with colorful glazes</p>
+            </div>
+            <div class="quantity-controls">
+              <button class="quantity-btn" onclick="updateQuantity(this, -1)">-</button>
+              <span class="quantity">2</span>
+              <button class="quantity-btn" onclick="updateQuantity(this, 1)">+</button>
+            </div>
+            <div class="item-price">$50.00</div>
+            <button class="remove-btn" onclick="removeItem(this)">
+              <i class="fas fa-times"></i>
+            </button>
+          </div>
+
+          <div class="cart-item">
+            <img src="https://i.etsystatic.com/6735851/r/il/f53aa6/6132470133/il_570xN.6132470133_dj4o.jpg" 
+                 alt="Wooden Bead Necklace" class="cart-item-img">
+            <div class="cart-item-details">
+              <h3>Wooden Bead Necklace</h3>
+              <p>Eco-friendly beads crafted from natural wood</p>
+            </div>
+            <div class="quantity-controls">
+              <button class="quantity-btn" onclick="updateQuantity(this, -1)">-</button>
+              <span class="quantity">1</span>
+              <button class="quantity-btn" onclick="updateQuantity(this, 1)">+</button>
+            </div>
+            <div class="item-price">$20.00</div>
+            <button class="remove-btn" onclick="removeItem(this)">
+              <i class="fas fa-times"></i>
+            </button>
+          </div>
+        </div>
+
+        <!-- Cart Summary -->
+        <div class="cart-summary">
+          <h2>Order Summary</h2>
+          <div class="summary-item">
+            <span>Subtotal</span>
+            <span>$85.00</span>
+          </div>
+          <div class="summary-item">
+            <span>Shipping</span>
+            <span>$5.99</span>
+          </div>
+          <div class="summary-item">
+            <span>Tax</span>
+            <span>$7.65</span>
+          </div>
+          <div class="summary-total">
+            <span>Total</span>
+            <span>$98.64</span>
+          </div>
+          <button class="checkout-btn">Proceed to Checkout</button>
+          <a href="/index.html" class="continue-shopping">Continue Shopping</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Empty cart message (initially hidden) -->
+    <div id="empty-cart" class="empty-cart" style="display: none;">
+      <i class="fas fa-shopping-cart"></i>
+      <h2>Your cart is empty</h2>
+      <p>Looks like you haven't added any items to your cart yet.</p>
+      <a href="/index.html" class="shop-now-btn">Shop Now</a>
+    </div>
+  </div>
+
+
+
+  <br> <br>
+  <!-- Footer -->
+  <footer>
+    <div class="footer-content">
+      <div class="footer-left">
+        <h3>Craft Haven</h3>
+        <p>Handmade treasures, crafted with love and care. Bringing unique designs to your home since 2025.</p>
+      </div>
+      <div class="footer-right">
+        <h4>Follow Us</h4>
+        <div class="social-icons">
+          <a href="#"><i class="fab fa-facebook-f"></i></a>
+          <a href="#"><i class="fab fa-instagram"></i></a>
+          <a href="#"><i class="fab fa-pinterest-p"></i></a>
+          <a href="#"><i class="fab fa-twitter"></i></a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2025 Craft Haven | Designed with ❤️ by Craft Haven Team</p>
+    </div>
+  </footer>
+
+  <script>
+    // Function to update item quantity
+    function updateQuantity(button, change) {
+      const quantityElement = button.parentElement.querySelector('.quantity');
+      let quantity = parseInt(quantityElement.textContent);
+      quantity += change;
+      
+      // Ensure quantity doesn't go below 1
+      if (quantity < 1) quantity = 1;
+      
+      quantityElement.textContent = quantity;
+      
+      // Update price for this item
+      updateItemPrice(button.closest('.cart-item'));
+      
+      // Update cart totals
+      updateCartTotals();
+    }
+    
+    // Function to update price for a single item
+    function updateItemPrice(itemElement) {
+      const quantity = parseInt(itemElement.querySelector('.quantity').textContent);
+      const priceText = itemElement.querySelector('.item-price').textContent;
+      const unitPrice = parseFloat(priceText.replace('$', '')) / (quantity === 1 ? 1 : (quantity / (quantity - 1)));
+      
+      const newPrice = quantity * unitPrice;
+      itemElement.querySelector('.item-price').textContent = '$' + newPrice.toFixed(2);
+    }
+    
+    // Function to remove an item from cart
+    function removeItem(button) {
+      const itemElement = button.closest('.cart-item');
+      itemElement.remove();
+      
+      // Check if cart is empty
+      const cartItems = document.querySelectorAll('.cart-item');
+      if (cartItems.length === 0) {
+        document.getElementById('cart-with-items').style.display = 'none';
+        document.getElementById('empty-cart').style.display = 'block';
+      } else {
+        updateCartTotals();
+      }
+    }
+    
+    // Function to update all cart totals
+    function updateCartTotals() {
+      let subtotal = 0;
+      const items = document.querySelectorAll('.cart-item');
+      
+      items.forEach(item => {
+        const priceText = item.querySelector('.item-price').textContent;
+        subtotal += parseFloat(priceText.replace('$', ''));
+      });
+      
+      const shipping = 5.99;
+      const tax = subtotal * 0.09; // 9% tax
+      const total = subtotal + shipping + tax;
+      
+      // Update summary section
+      document.querySelector('.summary-item:nth-child(1) span:last-child').textContent = '$' + subtotal.toFixed(2);
+      document.querySelector('.summary-item:nth-child(3) span:last-child').textContent = '$' + tax.toFixed(2);
+      document.querySelector('.summary-total span:last-child').textContent = '$' + total.toFixed(2);
+    }
+    
+    // Initialize cart on page load
+    document.addEventListener('DOMContentLoaded', function() {
+      updateCartTotals();
+    });
+  </script>
+</body>
+</html>
