@@ -103,7 +103,7 @@
 
     .cart-item {
       display: grid;
-      grid-template-columns: 100px 1fr auto auto;
+      grid-template-columns: 100px 1fr auto auto auto;
       gap: 1rem;
       padding: 1rem 0;
       border-bottom: 1px solid #eee;
@@ -143,15 +143,11 @@
       width: 30px;
       height: 30px;
       border-radius: 50%;
-      cursor: pointer;
       display: flex;
       align-items: center;
       justify-content: center;
-      transition: background 0.2s;
-    }
-
-    .quantity-btn:hover {
-      background: #e0e0e0;
+      cursor: not-allowed;
+      opacity: 0.6;
     }
 
     .quantity {
@@ -168,14 +164,9 @@
     .remove-btn {
       background: none;
       border: none;
-      color: #999;
-      cursor: pointer;
+      color: #ccc;
       font-size: 1.2rem;
-      transition: color 0.2s;
-    }
-
-    .remove-btn:hover {
-      color: #e2725b;
+      cursor: not-allowed;
     }
 
     /* Cart Summary */
@@ -221,12 +212,8 @@
       border-radius: 8px;
       font-size: 1.1rem;
       font-weight: bold;
-      cursor: pointer;
-      transition: background 0.3s;
-    }
-
-    .checkout-btn:hover {
-      background: #b85a46;
+      cursor: not-allowed;
+      opacity: 0.7;
     }
 
     .continue-shopping {
@@ -249,6 +236,7 @@
       background: white;
       border-radius: 10px;
       box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+      display: none;
     }
 
     .empty-cart i {
@@ -340,14 +328,16 @@
       .cart-layout {
         grid-template-columns: 1fr;
       }
-      
+
       .cart-item {
         grid-template-columns: 80px 1fr;
         grid-template-rows: auto auto;
         gap: 0.5rem;
       }
-      
-      .quantity-controls, .item-price, .remove-btn {
+
+      .quantity-controls,
+      .item-price,
+      .remove-btn {
         grid-column: 2;
         justify-self: start;
       }
@@ -362,7 +352,6 @@
     <nav>
       <ul>
         <li><a href="index.html">Home</a></li>
-       
         <li><a href="about.html">About</a></li>
         <li><a href="contact.html">Contact</a></li>
         <li>
@@ -378,7 +367,7 @@
   <h1 class="page-title">Your Shopping Cart</h1>
 
   <div class="container">
-    <!-- Cart with items (initially hidden) -->
+    <!-- Cart with items -->
     <div id="cart-with-items">
       <div class="cart-layout">
         <!-- Cart Items -->
@@ -391,14 +380,12 @@
               <p>Delicately painted with vibrant flowers</p>
             </div>
             <div class="quantity-controls">
-              <button class="quantity-btn" onclick="updateQuantity(this, -1)">-</button>
+              <button class="quantity-btn">-</button>
               <span class="quantity">1</span>
-              <button class="quantity-btn" onclick="updateQuantity(this, 1)">+</button>
+              <button class="quantity-btn">+</button>
             </div>
             <div class="item-price">$15.00</div>
-            <button class="remove-btn" onclick="removeItem(this)">
-              <i class="fas fa-times"></i>
-            </button>
+            <button class="remove-btn"><i class="fas fa-times"></i></button>
           </div>
 
           <div class="cart-item">
@@ -409,14 +396,12 @@
               <p>Porous pottery with colorful glazes</p>
             </div>
             <div class="quantity-controls">
-              <button class="quantity-btn" onclick="updateQuantity(this, -1)">-</button>
+              <button class="quantity-btn">-</button>
               <span class="quantity">2</span>
-              <button class="quantity-btn" onclick="updateQuantity(this, 1)">+</button>
+              <button class="quantity-btn">+</button>
             </div>
             <div class="item-price">$50.00</div>
-            <button class="remove-btn" onclick="removeItem(this)">
-              <i class="fas fa-times"></i>
-            </button>
+            <button class="remove-btn"><i class="fas fa-times"></i></button>
           </div>
 
           <div class="cart-item">
@@ -427,14 +412,12 @@
               <p>Eco-friendly beads crafted from natural wood</p>
             </div>
             <div class="quantity-controls">
-              <button class="quantity-btn" onclick="updateQuantity(this, -1)">-</button>
+              <button class="quantity-btn">-</button>
               <span class="quantity">1</span>
-              <button class="quantity-btn" onclick="updateQuantity(this, 1)">+</button>
+              <button class="quantity-btn">+</button>
             </div>
             <div class="item-price">$20.00</div>
-            <button class="remove-btn" onclick="removeItem(this)">
-              <i class="fas fa-times"></i>
-            </button>
+            <button class="remove-btn"><i class="fas fa-times"></i></button>
           </div>
         </div>
 
@@ -458,23 +441,20 @@
             <span>$98.64</span>
           </div>
           <button class="checkout-btn">Proceed to Checkout</button>
-          <a href="/index.html" class="continue-shopping">Continue Shopping</a>
+          <a href="index.html" class="continue-shopping">Continue Shopping</a>
         </div>
       </div>
     </div>
 
-    <!-- Empty cart message (initially hidden) -->
-    <div id="empty-cart" class="empty-cart" style="display: none;">
+    <!-- Empty cart message -->
+    <div id="empty-cart" class="empty-cart">
       <i class="fas fa-shopping-cart"></i>
       <h2>Your cart is empty</h2>
       <p>Looks like you haven't added any items to your cart yet.</p>
-      <a href="/index.html" class="shop-now-btn">Shop Now</a>
+      <a href="index.html" class="shop-now-btn">Shop Now</a>
     </div>
   </div>
 
-
-
-  <br> <br>
   <!-- Footer -->
   <footer>
     <div class="footer-content">
@@ -496,75 +476,5 @@
       <p>© 2025 Craft Haven | Designed with ❤️ by Craft Haven Team</p>
     </div>
   </footer>
-
-  <script>
-    // Function to update item quantity
-    function updateQuantity(button, change) {
-      const quantityElement = button.parentElement.querySelector('.quantity');
-      let quantity = parseInt(quantityElement.textContent);
-      quantity += change;
-      
-      // Ensure quantity doesn't go below 1
-      if (quantity < 1) quantity = 1;
-      
-      quantityElement.textContent = quantity;
-      
-      // Update price for this item
-      updateItemPrice(button.closest('.cart-item'));
-      
-      // Update cart totals
-      updateCartTotals();
-    }
-    
-    // Function to update price for a single item
-    function updateItemPrice(itemElement) {
-      const quantity = parseInt(itemElement.querySelector('.quantity').textContent);
-      const priceText = itemElement.querySelector('.item-price').textContent;
-      const unitPrice = parseFloat(priceText.replace('$', '')) / (quantity === 1 ? 1 : (quantity / (quantity - 1)));
-      
-      const newPrice = quantity * unitPrice;
-      itemElement.querySelector('.item-price').textContent = '$' + newPrice.toFixed(2);
-    }
-    
-    // Function to remove an item from cart
-    function removeItem(button) {
-      const itemElement = button.closest('.cart-item');
-      itemElement.remove();
-      
-      // Check if cart is empty
-      const cartItems = document.querySelectorAll('.cart-item');
-      if (cartItems.length === 0) {
-        document.getElementById('cart-with-items').style.display = 'none';
-        document.getElementById('empty-cart').style.display = 'block';
-      } else {
-        updateCartTotals();
-      }
-    }
-    
-    // Function to update all cart totals
-    function updateCartTotals() {
-      let subtotal = 0;
-      const items = document.querySelectorAll('.cart-item');
-      
-      items.forEach(item => {
-        const priceText = item.querySelector('.item-price').textContent;
-        subtotal += parseFloat(priceText.replace('$', ''));
-      });
-      
-      const shipping = 5.99;
-      const tax = subtotal * 0.09; // 9% tax
-      const total = subtotal + shipping + tax;
-      
-      // Update summary section
-      document.querySelector('.summary-item:nth-child(1) span:last-child').textContent = '$' + subtotal.toFixed(2);
-      document.querySelector('.summary-item:nth-child(3) span:last-child').textContent = '$' + tax.toFixed(2);
-      document.querySelector('.summary-total span:last-child').textContent = '$' + total.toFixed(2);
-    }
-    
-    // Initialize cart on page load
-    document.addEventListener('DOMContentLoaded', function() {
-      updateCartTotals();
-    });
-  </script>
 </body>
 </html>

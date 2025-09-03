@@ -1,107 +1,271 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Craft Haven - About Us</title>
-    <link rel="stylesheet" href="about.css">
-    <!-- Google Fonts -->
-    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;600&display=swap" rel="stylesheet">
-    <!-- Font Awesome for Icons -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <style>
-        /* Additional styles for the new button */
-        .cta-button {
-            display: inline-block;
-            background-color: #6d8c6d;
-            color: white;
-            padding: 12px 24px;
-            border-radius: 4px;
-            text-decoration: none;
-            font-weight: 600;
-            margin-top: 20px;
-            transition: background-color 0.3s;
-        }
-        
-        .cta-button:hover {
-            background-color: #5a735a;
-        }
-        
-        .about-text {
-            text-align: center;
-        }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Craft Haven - About Us</title>
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;600&display=swap" rel="stylesheet">
+  <!-- Font Awesome for Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <style>
+    /* Global Styles */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Quicksand', sans-serif;
+    }
+
+    body {
+      line-height: 1.6;
+      background-color: #fdfdfd;
+      color: #333;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    ul {
+      list-style: none;
+    }
+
+    /* Header */
+    header {
+      background-color: #6d8c6d;
+      color: white;
+      padding: 15px 30px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    header .logo {
+      font-size: 1.5rem;
+      font-weight: 600;
+    }
+
+    nav ul {
+      display: flex;
+      gap: 20px;
+      align-items: center;
+    }
+
+    nav ul li a {
+      color: white;
+      font-weight: 500;
+      transition: color 0.3s;
+    }
+
+    nav ul li a:hover,
+    nav ul li a.active {
+      color: #e0e0e0;
+    }
+
+    .cart-link i {
+      font-size: 1.2rem;
+    }
+
+    /* About Section */
+    .about-section {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: flex-start;
+      padding: 50px 20px;
+      gap: 40px;
+    }
+
+    .about-text {
+      flex: 1 1 400px;
+      text-align: center;
+      max-width: 600px;
+    }
+
+    .about-text h1 {
+      font-size: 2rem;
+      margin-bottom: 20px;
+      color: #6d8c6d;
+    }
+
+    .about-text p {
+      margin-bottom: 15px;
+      font-size: 1rem;
+      color: #555;
+    }
+
+    .cta-button {
+      display: inline-block;
+      background-color: #6d8c6d;
+      color: white;
+      padding: 12px 24px;
+      border-radius: 4px;
+      font-weight: 600;
+      margin-top: 20px;
+      transition: background-color 0.3s;
+    }
+
+    .cta-button:hover {
+      background-color: #5a735a;
+    }
+
+    .about-video {
+      flex: 1 1 400px;
+      max-width: 500px;
+      text-align: center;
+    }
+
+    .about-video video {
+      width: 100%;
+      border-radius: 8px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+
+    .video-caption {
+      margin-top: 10px;
+      font-size: 0.9rem;
+      color: #666;
+    }
+
+    /* Footer */
+    footer {
+      background-color: #333;
+      color: white;
+      padding: 40px 20px 20px;
+      margin-top: 50px;
+    }
+
+    .footer-content {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 20px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .footer-left h3 {
+      margin-bottom: 10px;
+    }
+
+    .footer-left p {
+      font-size: 0.9rem;
+      line-height: 1.5;
+      color: #ddd;
+    }
+
+    .footer-right h4 {
+      margin-bottom: 10px;
+    }
+
+    .social-icons {
+      display: flex;
+      gap: 15px;
+    }
+
+    .social-icons a {
+      color: white;
+      font-size: 1.2rem;
+      transition: color 0.3s;
+    }
+
+    .social-icons a:hover {
+      color: #6d8c6d;
+    }
+
+    .footer-bottom {
+      text-align: center;
+      margin-top: 20px;
+      font-size: 0.85rem;
+      color: #aaa;
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .about-section {
+        flex-direction: column;
+        text-align: center;
+      }
+
+      nav ul {
+        flex-wrap: wrap;
+        gap: 15px;
+      }
+    }
+  </style>
 </head>
 <body>
-    <!-- Header -->
-    <header>
-        <div class="logo">Craft Haven</div>
-        <nav>
-            <ul>
-                <li><a href="/index.html">Home</a></li>
-                <li><a href="/about.html" class="active">About</a></li>
-               
-                <li><a href="/contact.html">Contact Us</a></li>
-                <li>
-                    <a href="cart.html" class="cart-link" aria-label="View Cart">
-                        <i class="fas fa-shopping-cart"></i>
-                    </a>
-                </li>
-            </ul>
-        </nav>
-    </header>
+  <!-- Header -->
+  <header>
+    <div class="logo">Craft Haven</div>
+    <nav>
+      <ul>
+        <li><a href="/index.html">Home</a></li>
+        <li><a href="/about.html" class="active">About</a></li>
+        <li><a href="/contact.html">Contact Us</a></li>
+        <li>
+          <a href="cart.html" class="cart-link" aria-label="View Cart">
+            <i class="fas fa-shopping-cart"></i>
+          </a>
+        </li>
+      </ul>
+    </nav>
+  </header>
 
-    <!-- About Section -->
-    <section class="about-section">
-        <div class="about-text">
-            <h1>About Craft Haven</h1>
-            <p>
-                Welcome to <strong>Craft Haven</strong>, your destination for unique, handmade treasures from passionate artisans around the world. 
-                We believe every craft is more than just an item — it's a piece of a story, a reflection of culture, tradition, and creativity.
-            </p>
-            <p>
-                Our mission is to connect talented creators with people who appreciate authenticity and artistry. Each product is handpicked for its quality, 
-                sustainability, and the love infused into its making. Whether it’s a woven basket, delicate pottery, or hand-knitted scarf, our crafts 
-                carry the warmth of human touch.
-            </p>
-            <p>
-                At Craft Haven, we stand for <em>eco-friendly practices</em> and fair trade, ensuring that our artisans are rewarded for their dedication 
-                and skill. When you shop with us, you’re not just buying a product — you’re supporting communities, preserving traditions, 
-                and spreading joy.
-            </p>
-            <!-- Added call-to-action button -->
-            <a href="/index.html#featured-crafts" class="cta-button">Explore Our Featured Crafts</a>
+  <!-- About Section -->
+  <section class="about-section">
+    <div class="about-text">
+      <h1>About Craft Haven</h1>
+      <p>
+        Welcome to <strong>Craft Haven</strong>, your destination for unique, handmade treasures from passionate artisans around the world. 
+        We believe every craft is more than just an item — it's a piece of a story, a reflection of culture, tradition, and creativity.
+      </p>
+      <p>
+        Our mission is to connect talented creators with people who appreciate authenticity and artistry. Each product is handpicked for its quality, 
+        sustainability, and the love infused into its making. Whether it’s a woven basket, delicate pottery, or hand-knitted scarf, our crafts 
+        carry the warmth of human touch.
+      </p>
+      <p>
+        At Craft Haven, we stand for <em>eco-friendly practices</em> and fair trade, ensuring that our artisans are rewarded for their dedication 
+        and skill. When you shop with us, you’re not just buying a product — you’re supporting communities, preserving traditions, 
+        and spreading joy.
+      </p>
+      <a href="/index.html#featured-crafts" class="cta-button">Explore Our Featured Crafts</a>
+    </div>
+
+    <div class="about-video">
+      <video controls>
+        <source src="/How to make a cute bag from a rectangular piece of cloth ｜ Easy Sewing Tutorial.mp4" type="video/mp4">
+        Your browser does not support the video tag.
+      </video>
+      <p class="video-caption">Watch the magic of handmade crafts come to life.</p>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-content">
+      <div class="footer-left">
+        <h3>Craft Haven</h3>
+        <p>Handmade treasures, crafted with love and care.  
+          Bringing unique designs to your home since 2025.</p>
+      </div>
+      <div class="footer-right">
+        <h4>Follow Us</h4>
+        <div class="social-icons">
+          <a href="#"><i class="fab fa-facebook-f"></i></a>
+          <a href="#"><i class="fab fa-instagram"></i></a>
+          <a href="#"><i class="fab fa-pinterest-p"></i></a>
+          <a href="#"><i class="fab fa-twitter"></i></a>
         </div>
-        <div class="about-video">
-            <video controls>
-                <source src="/How to make a cute bag from a rectangular piece of cloth ｜ Easy Sewing Tutorial.mp4" type="video/mp4">
-                Your browser does not support the video tag.
-            </video>
-            <p class="video-caption">Watch the magic of handmade crafts come to life.</p>
-        </div>
-    </section>
-<br><br><br><br><br>
-    <!-- Footer -->
-    <footer>
-        <div class="footer-content">
-            <div class="footer-left">
-                <h3>Craft Haven</h3>
-                <p>Handmade treasures, crafted with love and care.  
-                   Bringing unique designs to your home since 2025.</p>
-            </div>
-            <div class="footer-right">
-                <h4>Follow Us</h4>
-                <div class="social-icons">
-                    <a href="#"><i class="fab fa-facebook-f"></i></a>
-                    <a href="#"><i class="fab fa-instagram"></i></a>
-                    <a href="#"><i class="fab fa-pinterest-p"></i></a>
-                    <a href="#"><i class="fab fa-twitter"></i></a>
-                </div>
-            </div>
-        </div>
-        <div class="footer-bottom">
-            <p>© 2025 Craft Haven | Designed with ❤️ by Craft Haven Team</p>
-        </div>
-    </footer>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2025 Craft Haven | Designed with ❤️ by Craft Haven Team</p>
+    </div>
+  </footer>
 </body>
 </html>

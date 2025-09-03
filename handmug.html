@@ -314,13 +314,12 @@
   <section class="container">
     <h2>Types of Hand-painted Mugs</h2>
     <div class="craft-grid">
-      <!-- Each mug card now has data attributes for cart -->
       <div class="craft-card">
         <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTnPb48mOaMsGGOSkIxwTsF9Eg4VosqH23A9A&s" alt="Floral Mug">
         <h3>Floral Mug</h3>
         <p>Delicately painted with vibrant flowers.</p>
         <p class="price">$15</p>
-        <button class="buy-btn" data-name="Floral Mug" data-price="15">Buy Now</button>
+        <button>Buy Now</button>
       </div>
 
       <div class="craft-card">
@@ -328,7 +327,7 @@
         <h3>Abstract Mug</h3>
         <p>Modern designs with bold patterns and colors.</p>
         <p class="price">$18</p>
-        <button class="buy-btn" data-name="Abstract Mug" data-price="18">Buy Now</button>
+        <button>Buy Now</button>
       </div>
 
       <div class="craft-card">
@@ -336,7 +335,7 @@
         <h3>Minimalist Mug</h3>
         <p>Simple, clean lines with subtle brushwork.</p>
         <p class="price">$12</p>
-        <button class="buy-btn" data-name="Minimalist Mug" data-price="12">Buy Now</button>
+        <button>Buy Now</button>
       </div>
 
       <div class="craft-card">
@@ -344,7 +343,7 @@
         <h3>Cultural Mug</h3>
         <p>Inspired by folk art and traditional motifs.</p>
         <p class="price">$20</p>
-        <button class="buy-btn" data-name="Cultural Mug" data-price="20">Buy Now</button>
+        <button>Buy Now</button>
       </div>
 
       <div class="craft-card">
@@ -352,7 +351,7 @@
         <h3>Animal Mug</h3>
         <p>Hand-painted with cute animal illustrations.</p>
         <p class="price">$16</p>
-        <button class="buy-btn" data-name="Animal Mug" data-price="16">Buy Now</button>
+        <button>Buy Now</button>
       </div>
 
       <div class="craft-card">
@@ -360,7 +359,7 @@
         <h3>Galaxy Mug</h3>
         <p>Cosmic swirls of stars and galaxies.</p>
         <p class="price">$22</p>
-        <button class="buy-btn" data-name="Galaxy Mug" data-price="22">Buy Now</button>
+        <button>Buy Now</button>
       </div>
     </div>
   </section>
@@ -391,34 +390,6 @@
       <p>© 2025 Craft Haven | Designed with ❤️ by Craft Haven Team</p>
     </div>
   </footer>
-
-  <!-- JavaScript for Add to Cart -->
-  <script>
-    const buttons = document.querySelectorAll('.buy-btn');
-
-    buttons.forEach(button => {
-      button.addEventListener('click', () => {
-        const name = button.dataset.name;
-        const price = parseFloat(button.dataset.price);
-
-        // Retrieve existing cart or initialize
-        let cart = JSON.parse(localStorage.getItem('cart')) || [];
-
-        // Check if item exists
-        const existing = cart.find(item => item.name === name);
-        if (existing) {
-          existing.quantity += 1;
-        } else {
-          cart.push({ name, price, quantity: 1 });
-        }
-
-        // Save to localStorage
-        localStorage.setItem('cart', JSON.stringify(cart));
-
-        alert(`${name} has been added to your cart!`);
-      });
-    });
-  </script>
 
 </body>
 </html>

@@ -27,6 +27,7 @@
       line-height: 1.6;
     }
 
+    /* Header */
     header {
       display: flex;
       justify-content: space-between;
@@ -68,6 +69,7 @@
       gap: 5px;
     }
 
+    /* Banner */
     .banner {
       background-image: url('https://images.pexels.com/photos/33647830/pexels-photo-33647830.jpeg');
       background-size: cover;
@@ -94,6 +96,7 @@
       font-size: 1.2rem;
     }
 
+    /* About Section */
     .about-section {
       padding: 2rem;
       text-align: center;
@@ -117,6 +120,7 @@
       font-size: 1.1rem;
     }
 
+    /* Types of Baskets */
     .types-grid {
       display: flex;
       flex-wrap: wrap;
@@ -167,21 +171,22 @@
       margin-bottom: 0.8rem;
     }
 
-    .type-card button {
+    .type-card a.button {
+      display: inline-block;
       background: #4CAF50;
       color: white;
-      border: none;
+      text-decoration: none;
       padding: 0.6rem 1rem;
       border-radius: 6px;
-      cursor: pointer;
       font-weight: bold;
       transition: background 0.3s ease;
     }
 
-    .type-card button:hover {
+    .type-card a.button:hover {
       background: #388E3C;
     }
 
+    /* Back Button */
     .back-btn {
       display: block;
       text-align: center;
@@ -201,6 +206,7 @@
       transform: scale(1.05);
     }
 
+    /* Footer */
     footer {
       background-color: #2E7D32;
       color: white;
@@ -310,7 +316,7 @@
           <h3>Storage Basket</h3>
           <p>Perfect for organizing clothes, toys, or household items.</p>
           <p class="price">$25</p>
-          <button class="buy-btn" data-name="Storage Basket" data-price="25">Buy Now</button>
+          <a href="cart.html" class="button">Buy Now</a>
         </div>
       </div>
 
@@ -320,7 +326,7 @@
           <h3>Market Basket</h3>
           <p>Traditionally used for carrying groceries and goods.</p>
           <p class="price">$30</p>
-          <button class="buy-btn" data-name="Market Basket" data-price="30">Buy Now</button>
+          <a href="cart.html" class="button">Buy Now</a>
         </div>
       </div>
 
@@ -330,7 +336,7 @@
           <h3>Decorative Basket</h3>
           <p>Adds rustic charm and beauty to your interiors.</p>
           <p class="price">$35</p>
-          <button class="buy-btn" data-name="Decorative Basket" data-price="35">Buy Now</button>
+          <a href="cart.html" class="button">Buy Now</a>
         </div>
       </div>
 
@@ -340,7 +346,7 @@
           <h3>Fruit Basket</h3>
           <p>Ideal for serving or displaying fresh fruits.</p>
           <p class="price">$20</p>
-          <button class="buy-btn" data-name="Fruit Basket" data-price="20">Buy Now</button>
+          <a href="cart.html" class="button">Buy Now</a>
         </div>
       </div>
 
@@ -350,7 +356,7 @@
           <h3>Picnic Basket</h3>
           <p>Classic style for outdoor meals and picnics.</p>
           <p class="price">$45</p>
-          <button class="buy-btn" data-name="Picnic Basket" data-price="45">Buy Now</button>
+          <a href="cart.html" class="button">Buy Now</a>
         </div>
       </div>
 
@@ -381,34 +387,6 @@
       <p>© 2025 Craft Haven | Designed with ❤️ by Craft Haven Team</p>
     </div>
   </footer>
-
-  <!-- JavaScript for Add to Cart -->
-  <script>
-    const buttons = document.querySelectorAll('.buy-btn');
-
-    buttons.forEach(button => {
-      button.addEventListener('click', () => {
-        const name = button.dataset.name;
-        const price = parseFloat(button.dataset.price);
-
-        // Retrieve cart from localStorage or initialize
-        let cart = JSON.parse(localStorage.getItem('cart')) || [];
-
-        // Check if item already exists
-        const existing = cart.find(item => item.name === name);
-        if (existing) {
-          existing.quantity += 1;
-        } else {
-          cart.push({ name, price, quantity: 1 });
-        }
-
-        // Save updated cart
-        localStorage.setItem('cart', JSON.stringify(cart));
-
-        alert(`${name} has been added to your cart!`);
-      });
-    });
-  </script>
 
 </body>
 

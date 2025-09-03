@@ -10,7 +10,6 @@
     <link rel="icon" type="image/svg+xml"
         href="https://sdmntprnorthcentralus.oaiusercontent.com/files/00000000-045c-622f-bb16-57ce5ad2f9a4/raw">
 
-    <link rel="stylesheet" href="/style.css">
     <!-- Google Fonts -->
     <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;600&display=swap" rel="stylesheet">
     <!-- Font Awesome for Icons -->
@@ -24,7 +23,6 @@
             box-sizing: border-box;
         }
 
-        /* Fonts & Colors */
         body {
             font-family: 'Quicksand', sans-serif;
             background-color: #fdf6f0;
@@ -148,24 +146,18 @@
             margin: 0;
         }
 
-        .craft-card .price {
-            font-weight: bold;
-            color: #4CAF50;
-            margin: 0.5rem 0;
-        }
-
-        .craft-card button {
-            background: #57b39a;
-            border: none;
-            color: #fff;
-            padding: 0.5rem 1rem;
-            border-radius: 8px;
-            cursor: pointer;
-            transition: background 0.2s;
+        .craft-card a.button {
+            display: inline-block;
             margin-top: 0.3rem;
+            padding: 0.5rem 1rem;
+            background: #57b39a;
+            color: #fff;
+            text-decoration: none;
+            border-radius: 8px;
+            transition: background 0.2s;
         }
 
-        .craft-card button:hover {
+        .craft-card a.button:hover {
             background: #2f8f7a;
         }
 
@@ -250,134 +242,6 @@
                 height: 300px;
             }
         }
-
-
-        .craft-grid {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 1.5rem;
-            justify-content: center;
-        }
-
-        .craft-card {
-            background: white;
-            border-radius: 10px;
-            overflow: hidden;
-            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
-            transition: transform 0.3s ease;
-            width: 280px;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            padding-bottom: 1rem;
-        }
-
-        .craft-card img {
-            width: 100%;
-            height: 200px;
-            object-fit: cover;
-            transition: transform 0.3s ease;
-        }
-
-        .craft-card:hover {
-            transform: scale(1.05);
-        }
-
-        .craft-card h3 {
-            padding: 0.8rem;
-            background-color: #f8edeb;
-            color: #333;
-            width: 100%;
-            text-align: center;
-            margin: 0;
-        }
-
-        .craft-card .price {
-            font-weight: bold;
-            color: #4CAF50;
-            margin: 0.5rem 0;
-        }
-
-        .craft-card button {
-            background: #57b39a;
-            border: none;
-            color: #fff;
-            padding: 0.5rem 1rem;
-            border-radius: 8px;
-            cursor: pointer;
-            transition: background 0.2s;
-            margin-top: 0.3rem;
-        }
-
-        .craft-card button:hover {
-            background: #2f8f7a;
-        }
-
-        footer {
-            background-color: #2c2c2c;
-            color: #fff;
-            padding: 30px 20px 10px;
-            font-family: 'Quicksand', sans-serif;
-        }
-
-        .footer-content {
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: space-between;
-            max-width: 1100px;
-            margin: 0 auto;
-            gap: 20px;
-        }
-
-        .footer-left {
-            flex: 1 1 300px;
-        }
-
-        .footer-left h3 {
-            color: #ffcc70;
-            margin-bottom: 10px;
-        }
-
-        .footer-left p {
-            font-size: 14px;
-            line-height: 1.6;
-        }
-
-        .footer-right {
-            flex: 1 1 200px;
-        }
-
-        .footer-right h4 {
-            margin-bottom: 10px;
-            color: #ffcc70;
-        }
-
-        .social-icons a {
-            color: #fff;
-            font-size: 18px;
-            margin-right: 10px;
-            transition: color 0.3s ease;
-        }
-
-        .social-icons a:hover {
-            color: #ffcc70;
-        }
-
-        .footer-bottom {
-            text-align: center;
-            border-top: 1px solid rgba(255, 255, 255, 0.2);
-            padding-top: 10px;
-            margin-top: 15px;
-            font-size: 13px;
-            opacity: 0.8;
-        }
-
-        @media (max-width: 600px) {
-            .craft-grid {
-                flex-direction: column;
-                align-items: center;
-            }
-        }
     </style>
 </head>
 
@@ -393,14 +257,12 @@
             <ul>
                 <li><a href="/index.html" class="active">Home</a></li>
                 <li><a href="/about.html">About</a></li>
-                
                 <li><a href="/contact.html">Contact Us</a></li>
                 <li>
                     <a href="cart.html" class="cart-link" aria-label="View Cart">
                         <i class="fas fa-shopping-cart"></i>
                     </a>
                 </li>
-
             </ul>
         </nav>
     </header>
@@ -415,37 +277,31 @@
 
     <!-- Featured Crafts -->
     <section id="featured" class="featured">
-    <h2>Featured Crafts</h2>
+        <h2>Featured Crafts</h2>
         <div class="craft-grid">
             <div class="craft-card">
                 <img src="https://images.pexels.com/photos/20115419/pexels-photo-20115419.jpeg" alt="Basket">
                 <h3>Woven Basket</h3>
-
-                <button onclick="window.location.href='wovenbasket.html'">View Products</button>
+                <a href="wovenbasket.html" class="button">View Products</a>
             </div>
 
             <div class="craft-card">
                 <img src="https://images.pexels.com/photos/33369110/pexels-photo-33369110.jpeg" alt="Pottery">
                 <h3>Clay Pottery</h3>
-
-                <button onclick="window.location.href='claypottery.html'">View Products</button>
+                <a href="claypottery.html" class="button">View Products</a>
             </div>
 
             <div class="craft-card">
                 <img src="https://images.pexels.com/photos/31670314/pexels-photo-31670314.jpeg" alt="Mug">
                 <h3>Hand-painted Mug</h3>
-
-                <button onclick="window.location.href='handmug.html'">View Products</button>
+                <a href="handmug.html" class="button">View Products</a>
             </div>
 
             <div class="craft-card">
                 <img src="https://images.pexels.com/photos/15791710/pexels-photo-15791710.jpeg" alt="Jewelry">
                 <h3>Beaded Necklace</h3>
-
-                <button onclick="window.location.href='beadednecklace.html'">View Products</button>
+                <a href="beadednecklace.html" class="button">View Products</a>
             </div>
-
-            <!-- Add more items as needed -->
         </div>
     </section>
 

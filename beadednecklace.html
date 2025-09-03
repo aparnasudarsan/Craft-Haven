@@ -32,7 +32,7 @@
       justify-content: space-between;
       align-items: center;
       padding: 1rem 2rem;
-      background-color: #5c7c89; /* Muted teal */
+      background-color: #5c7c89;
     }
 
     .logo {
@@ -59,7 +59,6 @@
       color: #ffe8d6;
     }
 
-    /* Cart */
     .cart-link {
       font-size: 1.2rem;
       color: white;
@@ -152,7 +151,7 @@
 
     .craft-card h3 {
       padding: 1rem;
-      background-color: #f2dcd6; /* soft blush */
+      background-color: #f2dcd6;
       color: #333;
     }
 
@@ -170,7 +169,7 @@
 
     .craft-card button {
       margin-bottom: 1rem;
-      background: #a67c52; /* warm sandy brown */
+      background: #a67c52;
       border: none;
       color: #fff;
       padding: 0.5rem 1rem;
@@ -194,18 +193,18 @@
       margin: 2rem 0;
     }
 
-    .back-btn button {
+    .back-btn a {
+      display: inline-block;
       background: #5c7c89;
       color: white;
-      border: none;
       padding: 0.7rem 1.5rem;
       border-radius: 8px;
-      cursor: pointer;
-      transition: background 0.3s;
       font-size: 1rem;
+      transition: background 0.3s;
+      text-decoration: none;
     }
 
-    .back-btn button:hover {
+    .back-btn a:hover {
       background: #3f5a64;
     }
 
@@ -232,7 +231,7 @@
 
     .footer-left h3,
     .footer-right h4 {
-      color: #f2dcd6; /* blush highlight */
+      color: #f2dcd6;
       margin-bottom: 10px;
     }
 
@@ -283,7 +282,6 @@
     <nav>
       <ul>
         <li><a href="index.html">Home</a></li>
-        
         <li><a href="about.html">About</a></li>
         <li><a href="contact.html">Contact</a></li>
         <li>
@@ -326,10 +324,7 @@
         <h3>Glass Bead Necklace</h3>
         <p>Colorful glass beads with a glossy finish.</p>
         <p class="price">$25</p>
-        <button class="buy-btn" 
-        data-name="Glass Bead Necklace" 
-        data-price="25">Buy Now</button>
-
+        <button>Buy Now</button>
       </div>
 
       <div class="craft-card">
@@ -337,10 +332,7 @@
         <h3>Stone Bead Necklace</h3>
         <p>Natural stones giving a raw and elegant touch.</p>
         <p class="price">$35</p>
-        <button class="buy-btn" 
-        data-name="Stone Bead Necklace" 
-        data-price="25">Buy Now</button>
-
+        <button>Buy Now</button>
       </div>
 
       <div class="craft-card">
@@ -348,9 +340,7 @@
         <h3>Pearl Bead Necklace</h3>
         <p>Classic pearls arranged with subtle artistry.</p>
         <p class="price">$40</p>
-        <button class="buy-btn" 
-        data-name="Pearl Bead Necklace" 
-        data-price="25">Buy Now</button>
+        <button>Buy Now</button>
       </div>
 
       <div class="craft-card">
@@ -366,9 +356,7 @@
         <h3>Wooden Bead Necklace</h3>
         <p>Eco-friendly beads crafted from natural wood.</p>
         <p class="price">$20</p>
-        <button class="buy-btn" 
-        data-name="Wooden Bead Necklace" 
-        data-price="25">Buy Now</button>
+        <button>Buy Now</button>
       </div>
 
       <div class="craft-card">
@@ -376,16 +364,14 @@
         <h3>Crystal Bead Necklace</h3>
         <p>Shiny crystal beads that sparkle with light.</p>
         <p class="price">$45</p>
-       <button class="buy-btn" 
-        data-name="Crystal Bead Necklace" 
-        data-price="25">Buy Now</button>
+        <button>Buy Now</button>
       </div>
     </div>
   </section>
 
   <!-- Back Button -->
   <div class="back-btn">
-    <button onclick="window.location.href='index.html'">⬅ Back to Home</button>
+    <a href="index.html">⬅ Back to Home</a>
   </div>
 
   <!-- Footer -->
@@ -409,30 +395,5 @@
       <p>© 2025 Craft Haven | Designed with ❤️ by Craft Haven Team</p>
     </div>
   </footer>
-  <script>
-  // Get all Buy Now buttons
-  const buyButtons = document.querySelectorAll('.buy-btn');
-
-  buyButtons.forEach(button => {
-    button.addEventListener('click', () => {
-      const name = button.dataset.name;
-      const price = parseFloat(button.dataset.price);
-
-      // Get existing cart from localStorage
-      let cart = JSON.parse(localStorage.getItem('cart')) || [];
-
-      // Add item to cart
-      cart.push({ name, price, quantity: 1 });
-
-      // Save back to localStorage
-      localStorage.setItem('cart', JSON.stringify(cart));
-
-      alert(`${name} has been added to your cart!`);
-    });
-  });
-  const cart = JSON.parse(localStorage.getItem('cart')) || [];
-  console.log(cart); // You can loop through and display items
-</script>
-
 </body>
 </html>

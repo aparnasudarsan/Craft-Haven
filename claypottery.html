@@ -358,7 +358,7 @@
           <h3>Earthenware</h3>
           <p>Porous pottery fired at low temperatures, often decorated with colorful glazes.</p>
           <p><strong>Price: $25</strong></p>
-          <button class="buy-btn" data-name="Earthenware" data-price="25">Buy Now</button>
+          <button>Buy Now</button>
         </div>
 
         <div class="craft-card">
@@ -366,7 +366,7 @@
           <h3>Stoneware</h3>
           <p>Durable pottery fired at higher temperatures, making it non-porous and strong.</p>
           <p><strong>Price: $40</strong></p>
-          <button class="buy-btn" data-name="Stoneware" data-price="40">Buy Now</button>
+          <button>Buy Now</button>
         </div>
 
         <div class="craft-card">
@@ -374,7 +374,7 @@
           <h3>Porcelain</h3>
           <p>Known for its delicate, glass-like quality and often used for fine art and tableware.</p>
           <p><strong>Price: $55</strong></p>
-          <button class="buy-btn" data-name="Porcelain" data-price="55">Buy Now</button>
+          <button>Buy Now</button>
         </div>
 
         <div class="craft-card">
@@ -382,7 +382,7 @@
           <h3>Terracotta</h3>
           <p>Made from natural red clay, terracotta is widely used for flower pots, tiles, and sculptures.</p>
           <p><strong>Price: $30</strong></p>
-          <button class="buy-btn" data-name="Terracotta" data-price="30">Buy Now</button>
+          <button>Buy Now</button>
         </div>
 
         <div class="craft-card">
@@ -390,7 +390,7 @@
           <h3>Raku Pottery</h3>
           <p>Originating from Japan, Raku pottery is fired quickly and removed hot, giving unique textures and colors.</p>
           <p><strong>Price: $70</strong></p>
-          <button class="buy-btn" data-name="Raku Pottery" data-price="70">Buy Now</button>
+          <button>Buy Now</button>
         </div>
 
         <div class="craft-card">
@@ -398,7 +398,7 @@
           <h3>Bone China</h3>
           <p>Very strong and translucent porcelain made with bone ash, often used for fine dining sets.</p>
           <p><strong>Price: $90</strong></p>
-          <button class="buy-btn" data-name="Bone China" data-price="90">Buy Now</button>
+          <button>Buy Now</button>
         </div>
 
       </div>
@@ -432,34 +432,5 @@
     </div>
   </footer>
 
-  <!-- JavaScript to handle Add to Cart -->
-  <script>
-    const buyButtons = document.querySelectorAll('.buy-btn');
-
-    buyButtons.forEach(button => {
-      button.addEventListener('click', () => {
-        const name = button.dataset.name;
-        const price = parseFloat(button.dataset.price);
-
-        // Retrieve cart from localStorage or initialize empty array
-        let cart = JSON.parse(localStorage.getItem('cart')) || [];
-
-        // Check if item already exists in cart
-        const existingItem = cart.find(item => item.name === name);
-        if (existingItem) {
-          existingItem.quantity += 1;
-        } else {
-          cart.push({ name, price, quantity: 1 });
-        }
-
-        // Save cart back to localStorage
-        localStorage.setItem('cart', JSON.stringify(cart));
-
-        alert(`${name} has been added to your cart!`);
-      });
-    });
-  </script>
-
 </body>
-
 </html>
